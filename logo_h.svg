@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 132 132"><defs>
+<linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#F000D8"/><stop offset="52%" stop-color="#9825F4"/><stop offset="100%" stop-color="#493BFF"/>
+</linearGradient>
+<linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#D52BFF"/><stop offset="100%" stop-color="#4028E8"/>
+</linearGradient></defs>
+<path d="M13 36V22Q13 13 22 13H36 M96 13H110Q119 13 119 22V36 M119 96V110Q119 119 110 119H96 M36 119H22Q13 119 13 110V96" fill="none" stroke="url(#purple)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 36V22Q13 13 22 13H36 M96 13H110Q119 13 119 22V36 M119 96V110Q119 119 110 119H96 M36 119H22Q13 119 13 110V96" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 66Q66 20 112 66Q66 112 20 66Z" fill="url(#purple)" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="66" cy="66" r="21" fill="url(#iris)" stroke="#fff" stroke-width="4"/>
+<circle cx="66" cy="66" r="9.5" fill="#fff"/>
+</svg>

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>smashz — iOS tools</title>
+<meta name="description" content="smashz — iOS tools and mods. The latest SH-Reversed build, pulled live from my AltStore source.">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" type="image/svg+xml" href="logo_h.svg">
+<style>
+:root{
+  --surface:rgba(255,255,255,.045);
+  --surface-2:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.09);
+  --border-2:rgba(255,255,255,.17);
+  --text:#f4f1fb;
+  --muted:#aaa4c1;
+  --dim:#8a84a3;
+  --acc-text:#d3a8ff;
+  --grad:linear-gradient(135deg,#F000D8 0%,#9825F4 52%,#493BFF 100%);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;line-height:1.55;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(1100px 520px at 8% -12%,rgba(240,0,216,.15),transparent 62%),
+    radial-gradient(1000px 560px at 104% -6%,rgba(73,59,255,.2),transparent 60%),
+    radial-gradient(760px 420px at 50% 112%,rgba(152,37,244,.1),transparent 62%),
+    #07060c;
+  background-repeat:no-repeat;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:30;text-decoration:none}
+.skip:focus{left:12px}
+.wrap{width:min(1040px,100% - 40px);margin:0 auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(7,6,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.01em;font-size:16px}
+.brand img{width:28px;height:28px;display:block}
+.nav nav{display:flex;gap:4px;align-items:center}
+.nav nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:var(--muted);transition:color .15s,background .15s}
+.nav nav a:hover{color:var(--text);background:var(--surface)}
+
+/* hero */
+.hero{padding:92px 0 36px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.dot{width:7px;height:7px;border-radius:50%;background:#F000D8;box-shadow:0 0 12px #F000D8}
+h1{font-size:clamp(40px,7vw,66px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;font-weight:700}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--muted);max-width:570px;margin:0 0 28px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .12s,filter .15s,background .15s,border-color .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 32px -12px rgba(152,37,244,.75)}
+.btn.primary:hover{filter:brightness(1.09)}
+.btn.ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn.ghost:hover{background:var(--surface-2);border-color:var(--border-2)}
+.btn.quiet{background:none;color:var(--muted)}
+.btn.quiet:hover{color:var(--text)}
+
+/* sections */
+.section{padding:54px 0 24px}
+.kicker{margin:0 0 8px;font-size:12.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-text)}
+h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.025em;margin:0 0 8px;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 26px;font-size:15px}
+.sub a{color:var(--acc-text);text-decoration:none;border-bottom:1px solid rgba(211,168,255,.35)}
+.sub a:hover{border-bottom-color:var(--acc-text)}
+
+/* tool card */
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.058),rgba(255,255,255,.026));border:1px solid var(--border);border-radius:24px;padding:28px}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(240,0,216,.65),rgba(73,59,255,.65),transparent)}
+.tool-top{display:flex;gap:20px;align-items:flex-start}
+.logo-tile{flex:none;width:80px;height:80px;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(152,37,244,.3),rgba(255,255,255,.03));border:1px solid var(--border)}
+.logo-tile img{width:56px;height:56px;display:block}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(152,37,244,.16);color:#d8b8ff;border:1px solid rgba(152,37,244,.38)}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:#E84DEB;box-shadow:0 0 8px #E84DEB}
+.tool-desc{color:var(--muted);margin:8px 0 0;font-size:14.5px;max-width:660px}
+code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px;border:1px solid var(--border)}
+
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 20px}
+.meta>div{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:12px 14px;min-width:0}
+dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:0 0 4px}
+dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.file{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--dim);word-break:break-all}
+
+/* also in source */
+.also{margin-top:38px;scroll-margin-top:84px}
+.also-h{font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);font-weight:650;margin:0 0 12px}
+.applist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.applist a{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);text-decoration:none;font-size:14px;transition:border-color .15s,background .15s}
+.applist a:hover{border-color:var(--border-2);background:var(--surface-2)}
+.applist .nm{font-weight:600;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.applist .vr{color:var(--dim);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.applist .go{color:var(--acc-text);font-weight:700;font-size:15px}
+.applist .empty{color:var(--dim);font-size:13.5px;padding:8px 2px}
+.srcline{color:var(--muted);font-size:13.5px;margin:16px 0 0}
+.srcline code{word-break:break-all}
+.sync{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+
+/* footer */
+.foot{border-top:1px solid var(--border);margin-top:72px;padding:24px 0;color:var(--dim);font-size:13px}
+.footin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--text)}
+
+@media (max-width:640px){
+  .wrap{width:min(1040px,100% - 32px)}
+  .hero{padding:56px 0 26px}
+  .section{padding:38px 0 16px}
+  .card{padding:20px;border-radius:20px}
+  .tool-top{flex-direction:column;gap:14px}
+  .logo-tile{width:64px;height:64px;border-radius:16px}
+  .logo-tile img{width:44px;height:44px}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .actions .btn{flex:1 1 auto}
+  .nav nav a{padding:8px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to tools</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="logo_h.svg" alt="" width="28" height="28"><span>smashz</span></a>
+    <nav aria-label="Main">
+      <a href="#tools">Tools</a>
+      <a href="#source">Source</a>
+      <a href="https://github.com/smashz" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> smashz.github.io</p>
+    <h1>Tools for iOS, <span class="grad-text">built and shipped.</span></h1>
+    <p class="lead">Mods and utilities I build for iPhone. Every build below is read live from my AltStore source, so the newest release shows up here on its own.</p>
+    <div class="cta">
+      <a class="btn primary" href="#tools">Browse tools</a>
+      <a class="btn ghost" href="https://github.com/smashz" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+
+  <section id="tools" class="wrap section" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <p class="kicker">Tools</p>
+      <h2 id="tools-h">Latest builds</h2>
+      <p class="sub">Live from the <a href="https://smashz.github.io/ipa-repo/apps.json">AltStore source</a> — the newest release replaces the one below automatically.</p>
+    </div>
+
+    <article class="card tool" aria-labelledby="sh-name">
+      <div class="tool-top">
+        <div class="logo-tile"><img src="logo_h.svg" alt="" width="56" height="56"></div>
+        <div class="tool-title">
+          <div class="title-row">
+            <h3 id="sh-name">SH-Reversed</h3>
+            <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Latest build</span>
+          </div>
+          <p class="tool-desc">Vision-driven Roblox mod: live object-detection overlay, aimbot, triggerbot and a Scratch-style script builder — injected as <code>SmasH.framework</code> + <code>SHVision.framework</code> by <code>SmasHLoader.dylib</code>.</p>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div><dt>Build</dt><dd id="sh-tag">v175</dd></div>
+        <div><dt>App version</dt><dd id="sh-ver">2.751.1587</dd></div>
+        <div><dt>Released</dt><dd id="sh-date">Dec 29, 2026</dd></div>
+        <div><dt>Size</dt><dd id="sh-size">94.8 MB</dd></div>
+      </dl>
+
+      <div class="actions">
+        <a class="btn primary" id="sh-dl" href="https://github.com/smashz/ipa-repo/releases/download/v175/INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa">Download .ipa</a>
+        <button class="btn ghost" id="copy-src" type="button">Copy AltStore source</button>
+        <a class="btn quiet" id="sh-rel" href="https://github.com/smashz/ipa-repo/releases/tag/v175" target="_blank" rel="noopener">Release notes ↗</a>
+      </div>
+      <p class="file" id="sh-file">INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa</p>
+    </article>
+
+    <div class="also" id="source">
+      <h3 class="also-h">Also in the source</h3>
+      <ul class="applist" id="applist">
+        <li><a href="https://github.com/smashz/ipa-repo/releases/download/cartool/Cartool.ipa"><span class="nm">Cartool</span><span class="vr">1.0 · 0.5 MB</span><span class="go" aria-hidden="true">↓</span></a></li>
+        <li><a href="https://github.com/smashz/ipa-repo/releases/download/lara-carplaypatch/lara-f2-carplaypatch.ipa"><span class="nm">lara-f2</span><span class="vr">2.0.4 · 15.0 MB</span><span class="go" aria-hidden="true">↓</span></a></li>
+        <li><a href="https://github.com/smashz/ipa-repo/releases/download/v1.0.0/rental.ipa"><span class="nm">Rental</span><span class="vr">1.0.0 · 1.7 MB</span><span class="go" aria-hidden="true">↓</span></a></li>
+      </ul>
+      <p class="srcline">AltStore source <code>https://smashz.github.io/ipa-repo/apps.json</code> — add it in AltStore from Sources → +.</p>
+      <p class="sync" id="sync" aria-live="polite">Loading the latest from the source…</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap footin">
+    <span>© 2026 smashz</span>
+    <span><a href="https://github.com/smashz" target="_blank" rel="noopener">GitHub</a> · <a href="https://smashz.github.io/ipa-repo/apps.json">AltStore source</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var SOURCE_URL = 'https://smashz.github.io/ipa-repo/apps.json';
+  var SH_BUNDLE = 'com.roblox.robloxmobile';
+  var FALLBACK = { apps: [
+    { name: 'Roblox', bundleIdentifier: 'com.roblox.robloxmobile', version: '2.751.1587', versionDate: '2026-12-29T08:01:07Z',
+      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/v175/INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa', size: 99429740 },
+    { name: 'Cartool', version: '1.0', versionDate: '2026-12-30T02:05:07Z',
+      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/cartool/Cartool.ipa', size: 551087 },
+    { name: 'lara-f2', version: '2.0.4', versionDate: '2026-12-30T04:40:55Z',
+      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/lara-carplaypatch/lara-f2-carplaypatch.ipa', size: 15684957 },
+    { name: 'Rental', version: '1.0.0', versionDate: '2026-10-31T18:38:22Z',
+      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/v1.0.0/rental.ipa', size: 1833690 }
+  ] };
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmtSize(n) {
+    if (typeof n !== 'number' || !isFinite(n) || n <= 0) return '—';
+    var mb = n / 1048576;
+    if (mb >= 1024) return (mb / 1024).toFixed(2) + ' GB';
+    return mb.toFixed(1) + ' MB';
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    try { return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  function tagOf(url) {
+    var m = /\/download\/([^\/]+)\//.exec(url || '');
+    return m ? m[1] : '';
+  }
+  function fileOf(url) {
+    var last = (url || '').split('/').pop() || '';
+    try { return decodeURIComponent(last); } catch (e) { return last; }
+  }
+  function releaseOf(url) { return (url || '').replace(/\/download\/([^\/]+)\/.*$/, '/tag/$1'); }
+
+  function render(data, live) {
+    var apps = (data && Array.isArray(data.apps)) ? data.apps.slice() : [];
+    var sh = null, i;
+    for (i = 0; i < apps.length; i++) if (apps[i].bundleIdentifier === SH_BUNDLE) { sh = apps[i]; break; }
+    if (!sh) for (i = 0; i < apps.length; i++) if (/roblox/i.test(apps[i].name || '') || /roblox/i.test(apps[i].bundleIdentifier || '')) { sh = apps[i]; break; }
+
+    if (sh) {
+      var url = sh.downloadURL || '';
+      $('sh-tag').textContent = tagOf(url) || '—';
+      $('sh-ver').textContent = sh.version || '—';
+      $('sh-date').textContent = fmtDate(sh.versionDate);
+      $('sh-size').textContent = fmtSize(sh.size);
+      $('sh-file').textContent = fileOf(url) || '—';
+      var dl = $('sh-dl');
+      if (url) dl.href = url;
+      dl.title = 'Download ' + fileOf(url) + ' (' + fmtSize(sh.size) + ')';
+      var rel = $('sh-rel');
+      var rurl = releaseOf(url);
+      if (rurl && rurl !== url) rel.href = rurl; else rel.hidden = true;
+    }
+
+    var others = [];
+    for (i = 0; i < apps.length; i++) if (apps[i] !== sh) others.push(apps[i]);
+    var ul = $('applist');
+    ul.textContent = '';
+    if (!others.length) {
+      var li0 = document.createElement('li');
+      li0.className = 'empty';
+      li0.textContent = 'Nothing else in the source right now.';
+      ul.appendChild(li0);
+    }
+    others.forEach(function (a) {
+      var li = document.createElement('li');
+      var ael = document.createElement('a');
+      ael.href = a.downloadURL || '#';
+      ael.rel = 'noopener';
+      var nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = a.name || 'App';
+      var vr = document.createElement('span');
+      vr.className = 'vr';
+      vr.textContent = (a.version ? a.version + ' · ' : '') + fmtSize(a.size);
+      var go = document.createElement('span');
+      go.className = 'go';
+      go.setAttribute('aria-hidden', 'true');
+      go.textContent = '\u2193';
+      ael.appendChild(nm); ael.appendChild(vr); ael.appendChild(go);
+      li.appendChild(ael);
+      ul.appendChild(li);
+    });
+
+    var t = '';
+    try { t = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+    $('sync').textContent = live
+      ? ('Synced from the AltStore source' + (t ? ' · ' + t : '') + '.')
+      : 'The live source could not be loaded — showing the last known build.';
+  }
+
+  var copyBtn = $('copy-src');
+  copyBtn.addEventListener('click', function () {
+    var done = function () {
+      copyBtn.textContent = 'Copied \u2713';
+      setTimeout(function () { copyBtn.textContent = 'Copy AltStore source'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SOURCE_URL).then(done, function () { legacyCopy(); done(); });
+    } else { legacyCopy(); done(); }
+    function legacyCopy() {
+      var t = document.createElement('textarea');
+      t.value = SOURCE_URL;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      t.remove();
+    }
+  });
+
+  fetch(SOURCE_URL, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) { render(d, true); })
+    .catch(function () { render(FALLBACK, false); });
+})();
+</script>
+</body>
+</html>
