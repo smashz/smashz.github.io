@@ -4,7 +4,7 @@ Source for https://smashz.github.io — the landing page with a **Tools** sectio
 
 - `index.html` — the page (dark purple theme); the icon/brand is the SHEngine gear logo.
 - `logo_s.svg` — the SHEngine gear logo (favicon, header brand, SH-Reversed card tile).
-- `sh-reversed.json` — the SH-Reversed link record, written by `release-ipa` (a `.deb` release,
+- `sh-reversed.json` — the SH-Reversed link record, written by `release-git.sh` (a `.deb` release,
   or `-main` which releases on this repo): kind, tag, file, url, size, md5, date, version,
   package. The SH-Reversed card shows **Download .deb** from it (with a baked-in fallback).
 - No ipa / AltStore-source links at the moment — the AltStore source lives in `smashz/ipa-repo`
