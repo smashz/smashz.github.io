@@ -3,10 +3,10 @@
   "kind": "deb",
   "tag": "deb-0.8.9.5",
   "file": "com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
-  "url": "https://github.com/smashz/ipa-repo/releases/download/deb-0.8.9.5/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
+  "url": "https://smashz.github.io/downloads/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
   "size": 293428,
   "md5": "319d5c0af9f727a2c109887ab6113ffd",
-  "date": "2026-12-30T05:39:56Z",
+  "date": "2026-12-30T05:49:08Z",
   "version": "0.8.9.5",
   "package": "com.smash.sh-reversed",
   "packageName": "SH-Reversed"
