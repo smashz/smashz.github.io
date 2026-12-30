@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>smashz — iOS tools</title>
-<meta name="description" content="smashz — iOS tools and mods. The latest SH-Reversed build, pulled live from my AltStore source.">
+<meta name="description" content="smashz — iOS tools and mods. The latest SH-Reversed build, pulled live from its release.">
 <meta name="theme-color" content="#07060c">
-<link rel="icon" type="image/svg+xml" href="logo_h.svg">
+<link rel="icon" type="image/svg+xml" href="logo_s.svg">
 <style>
 :root{
   --surface:rgba(255,255,255,.045);
@@ -71,8 +71,6 @@ h1{font-size:clamp(40px,7vw,66px);line-height:1.04;letter-spacing:-.035em;margin
 .kicker{margin:0 0 8px;font-size:12.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-text)}
 h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.025em;margin:0 0 8px;line-height:1.15}
 .sub{color:var(--muted);margin:0 0 26px;font-size:15px}
-.sub a{color:var(--acc-text);text-decoration:none;border-bottom:1px solid rgba(211,168,255,.35)}
-.sub a:hover{border-bottom-color:var(--acc-text)}
 
 /* tool card */
 .card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.058),rgba(255,255,255,.026));border:1px solid var(--border);border-radius:24px;padding:28px}
@@ -94,19 +92,6 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .file{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--dim);word-break:break-all}
 .note{margin:8px 0 0;font-size:13px;color:var(--muted)}
-
-/* also in source */
-.also{margin-top:38px;scroll-margin-top:84px}
-.also-h{font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);font-weight:650;margin:0 0 12px}
-.applist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.applist a{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);text-decoration:none;font-size:14px;transition:border-color .15s,background .15s}
-.applist a:hover{border-color:var(--border-2);background:var(--surface-2)}
-.applist .nm{font-weight:600;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.applist .vr{color:var(--dim);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.applist .go{color:var(--acc-text);font-weight:700;font-size:15px}
-.applist .empty{color:var(--dim);font-size:13.5px;padding:8px 2px}
-.srcline{color:var(--muted);font-size:13.5px;margin:16px 0 0}
-.srcline code{word-break:break-all}
 .sync{color:var(--dim);font-size:12.5px;margin:10px 0 0}
 
 /* footer */
@@ -138,10 +123,9 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="logo_h.svg" alt="" width="28" height="28"><span>smashz</span></a>
+    <a class="brand" href="#top"><img src="logo_s.svg" alt="" width="28" height="28"><span>smashz</span></a>
     <nav aria-label="Main">
       <a href="#tools">Tools</a>
-      <a href="#source">Source</a>
       <a href="https://github.com/smashz" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -151,7 +135,7 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
   <section class="hero wrap">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span> smashz.github.io</p>
     <h1>Tools for iOS, <span class="grad-text">built and shipped.</span></h1>
-    <p class="lead">Mods and utilities I build for iPhone. Every build below is read live from my AltStore source, so the newest release shows up here on its own.</p>
+    <p class="lead">Mods and utilities I build for iPhone. The newest SH-Reversed build shows up here on its own.</p>
     <div class="cta">
       <a class="btn primary" href="#tools">Browse tools</a>
       <a class="btn ghost" href="https://github.com/smashz" target="_blank" rel="noopener">GitHub ↗</a>
@@ -162,12 +146,12 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
     <div class="sec-head">
       <p class="kicker">Tools</p>
       <h2 id="tools-h">Latest builds</h2>
-      <p class="sub">Live from the <a href="https://smashz.github.io/ipa-repo/apps.json">AltStore source</a> — the newest release replaces the one below automatically.</p>
+      <p class="sub">The newest release replaces the one below automatically.</p>
     </div>
 
     <article class="card tool" aria-labelledby="sh-name">
       <div class="tool-top">
-        <div class="logo-tile"><img src="logo_h.svg" alt="" width="56" height="56"></div>
+        <div class="logo-tile"><img src="logo_s.svg" alt="" width="56" height="56"></div>
         <div class="tool-title">
           <div class="title-row">
             <h3 id="sh-name">SH-Reversed</h3>
@@ -178,57 +162,42 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
       </div>
 
       <dl class="meta">
-        <div><dt>Build</dt><dd id="sh-tag">v175</dd></div>
-        <div><dt id="sh-verlabel">App version</dt><dd id="sh-ver">2.751.1587</dd></div>
-        <div><dt>Released</dt><dd id="sh-date">Dec 29, 2026</dd></div>
-        <div><dt>Size</dt><dd id="sh-size">94.8 MB</dd></div>
+        <div><dt>Build</dt><dd id="sh-tag">deb-0.8.9.5</dd></div>
+        <div><dt id="sh-verlabel">Package version</dt><dd id="sh-ver">0.8.9.5</dd></div>
+        <div><dt>Released</dt><dd id="sh-date">Dec 30, 2026</dd></div>
+        <div><dt>Size</dt><dd id="sh-size">287 KB</dd></div>
       </dl>
 
       <div class="actions">
-        <a class="btn primary" id="sh-dl" href="https://github.com/smashz/ipa-repo/releases/download/v175/INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa">Download .ipa</a>
-        <button class="btn ghost" id="copy-src" type="button">Copy AltStore source</button>
-        <a class="btn quiet" id="sh-rel" href="https://github.com/smashz/ipa-repo/releases/tag/v175" target="_blank" rel="noopener">Release notes ↗</a>
-        <a class="btn quiet" id="sh-alt" href="#" hidden>Download .ipa instead</a>
+        <a class="btn primary" id="sh-dl" href="https://github.com/smashz/ipa-repo/releases/download/deb-0.8.9.5/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb">Download .deb</a>
+        <a class="btn quiet" id="sh-rel" href="https://github.com/smashz/ipa-repo/releases/tag/deb-0.8.9.5" target="_blank" rel="noopener">Release notes ↗</a>
       </div>
-      <p class="file" id="sh-file">INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa</p>
-      <p class="note" id="sh-note" hidden></p>
+      <p class="file" id="sh-file">com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb</p>
+      <p class="note" id="sh-note">Jailbreak package (.deb) — install it with Sileo, Zebra or Filza.</p>
+      <p class="sync" id="sync" aria-live="polite">Loading the latest release…</p>
     </article>
-
-    <div class="also" id="source">
-      <h3 class="also-h">Also in the source</h3>
-      <ul class="applist" id="applist">
-        <li><a href="https://github.com/smashz/ipa-repo/releases/download/cartool/Cartool.ipa"><span class="nm">Cartool</span><span class="vr">1.0 · 0.5 MB</span><span class="go" aria-hidden="true">↓</span></a></li>
-        <li><a href="https://github.com/smashz/ipa-repo/releases/download/lara-carplaypatch/lara-f2-carplaypatch.ipa"><span class="nm">lara-f2</span><span class="vr">2.0.4 · 15.0 MB</span><span class="go" aria-hidden="true">↓</span></a></li>
-        <li><a href="https://github.com/smashz/ipa-repo/releases/download/v1.0.0/rental.ipa"><span class="nm">Rental</span><span class="vr">1.0.0 · 1.7 MB</span><span class="go" aria-hidden="true">↓</span></a></li>
-      </ul>
-      <p class="srcline">AltStore source <code>https://smashz.github.io/ipa-repo/apps.json</code> — add it in AltStore from Sources → +.</p>
-      <p class="sync" id="sync" aria-live="polite">Loading the latest from the source…</p>
-    </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap footin">
     <span>© 2026 smashz</span>
-    <span><a href="https://github.com/smashz" target="_blank" rel="noopener">GitHub</a> · <a href="https://smashz.github.io/ipa-repo/apps.json">AltStore source</a></span>
+    <span><a href="https://github.com/smashz" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
 <script>
 (function () {
   'use strict';
-  var SOURCE_URL = 'https://smashz.github.io/ipa-repo/apps.json';
-  var SH_BUNDLE = 'com.roblox.robloxmobile';
-  var FALLBACK = { apps: [
-    { name: 'Roblox', bundleIdentifier: 'com.roblox.robloxmobile', version: '2.751.1587', versionDate: '2026-12-29T08:01:07Z',
-      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/v175/INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa', size: 99429740 },
-    { name: 'Cartool', version: '1.0', versionDate: '2026-12-30T02:05:07Z',
-      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/cartool/Cartool.ipa', size: 551087 },
-    { name: 'lara-f2', version: '2.0.4', versionDate: '2026-12-30T04:40:55Z',
-      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/lara-carplaypatch/lara-f2-carplaypatch.ipa', size: 15684957 },
-    { name: 'Rental', version: '1.0.0', versionDate: '2026-10-31T18:38:22Z',
-      downloadURL: 'https://github.com/smashz/ipa-repo/releases/download/v1.0.0/rental.ipa', size: 1833690 }
-  ] };
+  var LINK_URL = 'sh-reversed.json';
+  var FALLBACK = {
+    name: 'SH-Reversed', kind: 'deb', tag: 'deb-0.8.9.5',
+    file: 'com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb',
+    url: 'https://github.com/smashz/ipa-repo/releases/download/deb-0.8.9.5/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb',
+    size: 293428, md5: '319d5c0af9f727a2c109887ab6113ffd',
+    date: '2026-12-30T05:39:56Z', version: '0.8.9.5',
+    package: 'com.smash.sh-reversed', packageName: 'SH-Reversed'
+  };
 
   function $(id) { return document.getElementById(id); }
 
@@ -245,134 +214,39 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
     try { return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
     catch (e) { return d.toISOString().slice(0, 10); }
   }
-  function tagOf(url) {
-    var m = /\/download\/([^\/]+)\//.exec(url || '');
-    return m ? m[1] : '';
-  }
-  function fileOf(url) {
-    var last = (url || '').split('/').pop() || '';
-    try { return decodeURIComponent(last); } catch (e) { return last; }
-  }
   function releaseOf(url) { return (url || '').replace(/\/download\/([^\/]+)\/.*$/, '/tag/$1'); }
 
-  var shLink = null, appsUrl = '';
-
-  function applyLink(link) {
-    if (!link || !link.url) return;
-    var isDeb = String(link.kind || 'ipa').toLowerCase() === 'deb';
-    var dl = $('sh-dl');
-    dl.href = link.url;
-    dl.textContent = isDeb ? 'Download .deb' : 'Download .ipa';
-    dl.title = 'Download ' + (link.file || '') + (link.size ? ' (' + fmtSize(link.size) + ')' : '');
-    if (link.tag) $('sh-tag').textContent = link.tag;
-    $('sh-verlabel').textContent = isDeb ? 'Package version' : 'App version';
-    if (link.version) $('sh-ver').textContent = link.version;
-    else if (isDeb) $('sh-ver').textContent = '—';
-    if (link.date) $('sh-date').textContent = fmtDate(link.date);
-    if (link.size) $('sh-size').textContent = fmtSize(link.size);
-    if (link.file) $('sh-file').textContent = link.file;
-    var rel = $('sh-rel');
-    var rurl = releaseOf(link.url);
-    if (rurl && rurl !== link.url) { rel.href = rurl; rel.hidden = false; }
-    var alt = $('sh-alt');
-    if (isDeb && appsUrl) { alt.href = appsUrl; alt.hidden = false; } else { alt.hidden = true; }
-    var note = $('sh-note');
-    if (isDeb) { note.textContent = 'Jailbreak package (.deb) — install it with Sileo, Zebra or Filza.'; note.hidden = false; }
-    else { note.hidden = true; }
-  }
-
-  function render(data, live) {
-    var apps = (data && Array.isArray(data.apps)) ? data.apps.slice() : [];
-    var sh = null, i;
-    for (i = 0; i < apps.length; i++) if (apps[i].bundleIdentifier === SH_BUNDLE) { sh = apps[i]; break; }
-    if (!sh) for (i = 0; i < apps.length; i++) if (/roblox/i.test(apps[i].name || '') || /roblox/i.test(apps[i].bundleIdentifier || '')) { sh = apps[i]; break; }
-
-    if (sh) {
-      var url = sh.downloadURL || '';
-      appsUrl = url;
-      $('sh-tag').textContent = tagOf(url) || '—';
-      $('sh-ver').textContent = sh.version || '—';
-      $('sh-date').textContent = fmtDate(sh.versionDate);
-      $('sh-size').textContent = fmtSize(sh.size);
-      $('sh-file').textContent = fileOf(url) || '—';
+  function render(link, live) {
+    if (link) {
+      var isDeb = String(link.kind || 'deb').toLowerCase() === 'deb';
       var dl = $('sh-dl');
-      if (url) dl.href = url;
-      dl.title = 'Download ' + fileOf(url) + ' (' + fmtSize(sh.size) + ')';
+      if (link.url) dl.href = link.url;
+      dl.textContent = isDeb ? 'Download .deb' : 'Download .ipa';
+      if (link.file) dl.title = 'Download ' + link.file + (link.size ? ' (' + fmtSize(link.size) + ')' : '');
+      if (link.tag) $('sh-tag').textContent = link.tag;
+      $('sh-verlabel').textContent = isDeb ? 'Package version' : 'App version';
+      $('sh-ver').textContent = link.version || '—';
+      if (link.date) $('sh-date').textContent = fmtDate(link.date);
+      if (link.size) $('sh-size').textContent = fmtSize(link.size);
+      if (link.file) $('sh-file').textContent = link.file;
+      var rurl = releaseOf(link.url);
       var rel = $('sh-rel');
-      var rurl = releaseOf(url);
-      if (rurl && rurl !== url) rel.href = rurl; else rel.hidden = true;
+      if (rurl && rurl !== link.url) rel.href = rurl; else rel.hidden = true;
+      var note = $('sh-note');
+      if (isDeb) { note.textContent = 'Jailbreak package (.deb) — install it with Sileo, Zebra or Filza.'; note.hidden = false; }
+      else note.hidden = true;
     }
-
-    var others = [];
-    for (i = 0; i < apps.length; i++) if (apps[i] !== sh) others.push(apps[i]);
-    var ul = $('applist');
-    ul.textContent = '';
-    if (!others.length) {
-      var li0 = document.createElement('li');
-      li0.className = 'empty';
-      li0.textContent = 'Nothing else in the source right now.';
-      ul.appendChild(li0);
-    }
-    others.forEach(function (a) {
-      var li = document.createElement('li');
-      var ael = document.createElement('a');
-      ael.href = a.downloadURL || '#';
-      ael.rel = 'noopener';
-      var nm = document.createElement('span');
-      nm.className = 'nm';
-      nm.textContent = a.name || 'App';
-      var vr = document.createElement('span');
-      vr.className = 'vr';
-      vr.textContent = (a.version ? a.version + ' · ' : '') + fmtSize(a.size);
-      var go = document.createElement('span');
-      go.className = 'go';
-      go.setAttribute('aria-hidden', 'true');
-      go.textContent = '\u2193';
-      ael.appendChild(nm); ael.appendChild(vr); ael.appendChild(go);
-      li.appendChild(ael);
-      ul.appendChild(li);
-    });
-
     var t = '';
     try { t = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); } catch (e) {}
     $('sync').textContent = live
-      ? ('Synced from the AltStore source' + (t ? ' · ' + t : '') + '.')
-      : 'The live source could not be loaded — showing the last known build.';
-    if (shLink) applyLink(shLink);
+      ? ('Synced from the latest release' + (t ? ' · ' + t : '') + '.')
+      : 'The live release info could not be loaded — showing the last known build.';
   }
 
-  var copyBtn = $('copy-src');
-  copyBtn.addEventListener('click', function () {
-    var done = function () {
-      copyBtn.textContent = 'Copied \u2713';
-      setTimeout(function () { copyBtn.textContent = 'Copy AltStore source'; }, 1600);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(SOURCE_URL).then(done, function () { legacyCopy(); done(); });
-    } else { legacyCopy(); done(); }
-    function legacyCopy() {
-      var t = document.createElement('textarea');
-      t.value = SOURCE_URL;
-      t.setAttribute('readonly', '');
-      t.style.position = 'fixed';
-      t.style.opacity = '0';
-      document.body.appendChild(t);
-      t.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      t.remove();
-    }
-  });
-
-  fetch(SOURCE_URL, { cache: 'no-store' })
+  fetch(LINK_URL, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (d) { render(d, true); })
+    .then(function (l) { render(l, true); })
     .catch(function () { render(FALLBACK, false); });
-
-  /* sh-reversed.json (written by release-ipa when a .deb is released) replaces the SH-Reversed link */
-  fetch('sh-reversed.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (l) { shLink = l; applyLink(l); })
-    .catch(function () {});
 })();
 </script>
 </body>

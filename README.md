@@ -1,3 +1,3 @@
 # smashz.github.io
 
-Source for https://smashz.github.io — the landing page with the Tools section (SH-Reversed latest build, read live from the AltStore source).
+Source for https://smashz.github.io — landing page with the Tools section. The SH-Reversed card reads sh-reversed.json (written by release-ipa) for the latest download.
