@@ -92,6 +92,7 @@ dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--di
 dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .file{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--dim);word-break:break-all}
+.note{margin:8px 0 0;font-size:13px;color:var(--muted)}
 
 /* also in source */
 .also{margin-top:38px;scroll-margin-top:84px}
@@ -177,7 +178,7 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
 
       <dl class="meta">
         <div><dt>Build</dt><dd id="sh-tag">v175</dd></div>
-        <div><dt>App version</dt><dd id="sh-ver">2.751.1587</dd></div>
+        <div><dt id="sh-verlabel">App version</dt><dd id="sh-ver">2.751.1587</dd></div>
         <div><dt>Released</dt><dd id="sh-date">Dec 29, 2026</dd></div>
         <div><dt>Size</dt><dd id="sh-size">94.8 MB</dd></div>
       </dl>
@@ -186,8 +187,10 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
         <a class="btn primary" id="sh-dl" href="https://github.com/smashz/ipa-repo/releases/download/v175/INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa">Download .ipa</a>
         <button class="btn ghost" id="copy-src" type="button">Copy AltStore source</button>
         <a class="btn quiet" id="sh-rel" href="https://github.com/smashz/ipa-repo/releases/tag/v175" target="_blank" rel="noopener">Release notes ↗</a>
+        <a class="btn quiet" id="sh-alt" href="#" hidden>Download .ipa instead</a>
       </div>
       <p class="file" id="sh-file">INSTALL-THIS-roblox-sh-VISION175-NOCACHE.ipa</p>
+      <p class="note" id="sh-note" hidden></p>
     </article>
 
     <div class="also" id="source">
@@ -230,6 +233,7 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
 
   function fmtSize(n) {
     if (typeof n !== 'number' || !isFinite(n) || n <= 0) return '—';
+    if (n < 1048576) { var kb = n / 1024; return (kb >= 10 ? Math.round(kb) : kb.toFixed(1)) + ' KB'; }
     var mb = n / 1048576;
     if (mb >= 1024) return (mb / 1024).toFixed(2) + ' GB';
     return mb.toFixed(1) + ' MB';
@@ -250,6 +254,32 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
   }
   function releaseOf(url) { return (url || '').replace(/\/download\/([^\/]+)\/.*$/, '/tag/$1'); }
 
+  var shLink = null, appsUrl = '';
+
+  function applyLink(link) {
+    if (!link || !link.url) return;
+    var isDeb = String(link.kind || 'ipa').toLowerCase() === 'deb';
+    var dl = $('sh-dl');
+    dl.href = link.url;
+    dl.textContent = isDeb ? 'Download .deb' : 'Download .ipa';
+    dl.title = 'Download ' + (link.file || '') + (link.size ? ' (' + fmtSize(link.size) + ')' : '');
+    if (link.tag) $('sh-tag').textContent = link.tag;
+    $('sh-verlabel').textContent = isDeb ? 'Package version' : 'App version';
+    if (link.version) $('sh-ver').textContent = link.version;
+    else if (isDeb) $('sh-ver').textContent = '—';
+    if (link.date) $('sh-date').textContent = fmtDate(link.date);
+    if (link.size) $('sh-size').textContent = fmtSize(link.size);
+    if (link.file) $('sh-file').textContent = link.file;
+    var rel = $('sh-rel');
+    var rurl = releaseOf(link.url);
+    if (rurl && rurl !== link.url) { rel.href = rurl; rel.hidden = false; }
+    var alt = $('sh-alt');
+    if (isDeb && appsUrl) { alt.href = appsUrl; alt.hidden = false; } else { alt.hidden = true; }
+    var note = $('sh-note');
+    if (isDeb) { note.textContent = 'Jailbreak package (.deb) — install it with Sileo, Zebra or Filza.'; note.hidden = false; }
+    else { note.hidden = true; }
+  }
+
   function render(data, live) {
     var apps = (data && Array.isArray(data.apps)) ? data.apps.slice() : [];
     var sh = null, i;
@@ -258,6 +288,7 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
 
     if (sh) {
       var url = sh.downloadURL || '';
+      appsUrl = url;
       $('sh-tag').textContent = tagOf(url) || '—';
       $('sh-ver').textContent = sh.version || '—';
       $('sh-date').textContent = fmtDate(sh.versionDate);
@@ -306,6 +337,7 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
     $('sync').textContent = live
       ? ('Synced from the AltStore source' + (t ? ' · ' + t : '') + '.')
       : 'The live source could not be loaded — showing the last known build.';
+    if (shLink) applyLink(shLink);
   }
 
   var copyBtn = $('copy-src');
@@ -334,6 +366,12 @@ dd{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;font-variant-nu
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (d) { render(d, true); })
     .catch(function () { render(FALLBACK, false); });
+
+  /* sh-reversed.json (written by release-ipa when a .deb is released) replaces the SH-Reversed link */
+  fetch('sh-reversed.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (l) { shLink = l; applyLink(l); })
+    .catch(function () {});
 })();
 </script>
 </body>
