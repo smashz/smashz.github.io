@@ -3,16 +3,16 @@
   "identifier": "com.smash.tweaks.source",
   "apps": [
     {
-      "name": "SH-Reversed",
+      "name": "SH-Reversed 0.8.9.5",
       "bundleIdentifier": "com.smash.sh-reversed",
       "developerName": "smashz",
       "subtitle": "",
-      "localizedDescription": "SH-Reversed 0.8.9.5 (jailbreak package)",
+      "localizedDescription": "SH-Reversed 0.8.9.5",
       "version": "0.8.9.5",
-      "versionDate": "2026-12-30T05:53:23Z",
+      "versionDate": "2026-12-31T05:22:02Z",
       "downloadURL": "https://github.com/smashz/smashz.github.io/releases/download/deb-0.8.9.5/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
-      "size": 293428,
-      "versionDescription": "SH-Reversed 0.8.9.5 deb"
+      "size": 293968,
+      "versionDescription": "SH-Reversed 0.8.9.5"
     }
   ],
   "news": []
