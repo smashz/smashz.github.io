@@ -28,7 +28,7 @@ if not a.out: die('give -o <folder>')
 src = load(os.path.join(a.folder, 'source.json'))
 if not isinstance(src.get('name'), str): die('source.json needs "name"')
 KINDS = {'switch', 'slider', 'text', 'choice', 'note'}
-INDEX = ('id', 'name', 'version', 'author', 'description', 'section', 'only')
+INDEX = ('id', 'name', 'version', 'author', 'description', 'section', 'only', 'app')
 out = a.out
 os.makedirs(os.path.join(out, 'packages'), exist_ok=True); os.makedirs(os.path.join(out, 'icons'), exist_ok=True)
 os.makedirs(os.path.join(out, 'debs'), exist_ok=True)

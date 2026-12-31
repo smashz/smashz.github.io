@@ -1,0 +1,18 @@
+{
+ "id": "com.smash.leytv.infinite",
+ "name": "LeyTV Infinite Playback",
+ "version": "1.0",
+ "author": "smashz",
+ "description": "Keeps LeyTV's playback trial fresh so playback never runs out of time.",
+ "section": "LeyTV",
+ "app": "com.keremdemirkol.LeyTV",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Infinite playback",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// LeyTV Infinite Playback (jinsb app tweak, runs inside com.keremdemirkol.LeyTV)\n// The playback trial is kept in the NSUserDefaults suite \"com.leytv.playback-trial\". While the switch is on the\n// suite is wiped every second, so the trial never remembers any used time (it always starts fresh = unlimited).\nconst TRIAL = \"com.leytv.playback-trial\";\nlet on = true;\nfunction wipe() {\n  if (!on || !pref(\"enabled\")) return;\n  try {\n    const d = cls(\"NSUserDefaults\").standardUserDefaults();\n    if (!d) return;\n    d.removePersistentDomainForName_(TRIAL);\n    d.synchronize();\n  } catch (e) { log(\"wipe: \" + e); }\n}\nwipe();\nevery(1, wipe);\nonPrefs(wipe);\nonSwitch(s => { on = s; wipe(); });\n"
+}

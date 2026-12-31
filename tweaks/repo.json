@@ -3,6 +3,18 @@
  "description": "Tweaks for jinsb: app tweaks (SmasH / SHVision .deb) injected into the app picked in the Target tab",
  "packages": [
   {
+   "id": "com.smash.leytv.infinite",
+   "name": "LeyTV Infinite Playback",
+   "version": "1.0",
+   "author": "smashz",
+   "description": "Keeps LeyTV's playback trial fresh so playback never runs out of time.",
+   "section": "LeyTV",
+   "app": "com.keremdemirkol.LeyTV",
+   "file": "packages/com.smash.leytv.infinite-1.0.json",
+   "sha256": "bcaba6e6437b3aa132c2a88316a09c94571f84e9b11c41d7a60a14ab5e7edfb8",
+   "icon": "icons/com.smash.leytv.infinite.png"
+  },
+  {
    "id": "com.smash.sh-reversed",
    "name": "SH-Reversed",
    "version": "0.8.9.5",

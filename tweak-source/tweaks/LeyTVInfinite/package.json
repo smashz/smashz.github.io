@@ -1,0 +1,17 @@
+{
+  "id": "com.smash.leytv.infinite",
+  "name": "LeyTV Infinite Playback",
+  "version": "1.0",
+  "author": "smashz",
+  "description": "Keeps LeyTV's playback trial fresh so playback never runs out of time.",
+  "section": "LeyTV",
+  "app": "com.keremdemirkol.LeyTV",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Infinite playback",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}
