@@ -1,11 +1,13 @@
 {
   "name": "SH-Reversed",
-  "kind": "ipa",
-  "tag": "v177",
-  "file": "INSTALL-THIS-roblox-sh-VISION177-DOMAIN.ipa",
-  "url": "https://github.com/smashz/ipa-repo/releases/download/v177/INSTALL-THIS-roblox-sh-VISION177-DOMAIN.ipa",
-  "size": 99429757,
-  "md5": "afcb26b064094f4702c3219d4d830bf9",
-  "date": "2026-12-30T17:51:16Z",
-  "version": "2.751.1587"
+  "kind": "deb",
+  "tag": "deb-0.8.9.5",
+  "file": "com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
+  "url": "https://github.com/smashz/smashz.github.io/releases/download/deb-0.8.9.5/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
+  "size": 293968,
+  "md5": "9fbc11020881f654001c61b1f99558c4",
+  "date": "2026-12-31T05:57:38Z",
+  "version": "0.8.9.5",
+  "package": "com.smash.sh-reversed",
+  "packageName": "SH-Reversed"
 }
