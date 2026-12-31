@@ -1,0 +1,40 @@
+{
+ "name": "Smash Tweaks",
+ "description": "jinsb script tweaks by smashz",
+ "packages": [
+  {
+   "id": "com.34306.cleardock",
+   "name": "ClearDock",
+   "version": "1.0",
+   "author": "34306",
+   "description": "Removes the glass behind the floating dock (iPhone Duo, iPad), so the icons stand on the wallpaper.",
+   "section": "Dock",
+   "file": "packages/com.34306.cleardock-1.0.json",
+   "sha256": "ef4fb1bab0fc7f9fdd0ba301177c7f56fbb8814021b0f9eed0bb8ac6822cb03d",
+   "icon": "icons/com.34306.cleardock.png"
+  },
+  {
+   "id": "com.34306.labelfade",
+   "name": "LabelFade",
+   "version": "1.0",
+   "author": "34306",
+   "description": "Fades the names under the home screen icons, down to hidden.",
+   "section": "Home Screen",
+   "file": "packages/com.34306.labelfade-1.0.json",
+   "sha256": "ff2df22d933bb92fa9fa4644ffdf56953b72816ee51323dc6f6b62868ebefce1",
+   "icon": "icons/com.34306.labelfade.png"
+  },
+  {
+   "id": "com.34306.nopagedots",
+   "name": "NoPageDots",
+   "version": "1.0",
+   "author": "34306",
+   "description": "Hides the page dots of the home screen.",
+   "section": "Home Screen",
+   "file": "packages/com.34306.nopagedots-1.0.json",
+   "sha256": "5dfa94902137ec46532fef7896af092316ed56e10a2e843054d1312bf4a4feec",
+   "icon": "icons/com.34306.nopagedots.png"
+  }
+ ],
+ "icon": "icon.png"
+}

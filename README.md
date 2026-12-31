@@ -9,3 +9,4 @@ Source for https://smashz.github.io — the landing page with a **Tools** sectio
   package. The SH-Reversed card shows **Download .deb** from it (with a baked-in fallback).
 - No ipa / AltStore-source links at the moment — the AltStore source lives in `smashz/ipa-repo`
   (https://smashz.github.io/ipa-repo/apps.json).
+- `tweaks/` — jinsb script-tweak source (built): add https://smashz.github.io/tweaks/ in the jinsb app Sources tab. Source files live in `tweak-source/`; rebuild with `tools/make_source.py tweak-source -o tweaks`.

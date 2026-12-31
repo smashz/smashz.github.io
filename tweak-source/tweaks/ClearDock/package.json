@@ -1,0 +1,22 @@
+{
+  "id": "com.34306.cleardock",
+  "name": "ClearDock",
+  "version": "1.0",
+  "author": "34306",
+  "section": "Dock",
+  "description": "Removes the glass behind the floating dock (iPhone Duo, iPad), so the icons stand on the wallpaper.",
+  "prefs": [
+    {
+      "key": "background",
+      "title": "Hide the background",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "shadow",
+      "title": "Hide the shadow",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}
