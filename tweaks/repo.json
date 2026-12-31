@@ -1,6 +1,20 @@
 {
  "name": "Smash Tweaks",
- "description": "jinsb script tweaks by smashz",
- "icon": "icon.png",
- "packages": []
+ "description": "Tweaks for jinsb: app tweaks (SmasH / SHVision .deb) injected into the app picked in the Target tab",
+ "packages": [
+  {
+   "id": "com.smash.sh-reversed",
+   "name": "SH-Reversed",
+   "version": "0.8.9.5",
+   "author": "smashz",
+   "description": "SmasH.framework + SHVision.framework + SmasHLoader.dylib. App tweak: installed to Documents/tweaks and injected into the app picked in the Target tab.",
+   "section": "App tweaks",
+   "kind": "apptweak",
+   "deb": "debs/com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb",
+   "sha256": "d5b10128b0556c0724999f202d415e661e44f0726a3c4d25628c9e4d444046f6",
+   "size": 293968,
+   "icon": "icons/com.smash.sh-reversed.png"
+  }
+ ],
+ "icon": "icon.png"
 }

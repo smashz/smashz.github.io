@@ -1,0 +1,9 @@
+{
+  "id": "com.smash.sh-reversed",
+  "name": "SH-Reversed",
+  "version": "0.8.9.5",
+  "author": "smashz",
+  "description": "SmasH.framework + SHVision.framework + SmasHLoader.dylib. App tweak: installed to Documents/tweaks and injected into the app picked in the Target tab.",
+  "section": "App tweaks",
+  "deb": "com.smash.sh-reversed_0.8.9.5_iphoneos-arm.deb"
+}
