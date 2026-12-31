@@ -16,14 +16,14 @@
     },
     {
       "name": "jinsb",
-      "bundleIdentifier": "com.smash.shinjector",
+      "bundleIdentifier": "com.example.jinsb",
       "developerName": "smashz",
       "subtitle": "",
       "localizedDescription": "jinsb",
       "version": "2.0",
-      "versionDate": "2026-12-31T05:40:56Z",
+      "versionDate": "2026-12-31T05:53:41Z",
       "downloadURL": "https://github.com/smashz/smashz.github.io/releases/download/2.0/jinsb.ipa",
-      "size": 3102823,
+      "size": 3812703,
       "versionDescription": "jinsb"
     }
   ],
